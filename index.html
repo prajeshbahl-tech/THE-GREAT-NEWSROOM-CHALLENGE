@@ -38,7 +38,16 @@ let idx=0,score=0,correct=0,answers=[],name='',studentClass='',timerInt=null,rem
 const DEFAULT_API_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
 const DEFAULT_API_TOKEN = "NEWSROOM2026_SECURE_TOKEN_789";
 
-let cfg=JSON.parse(localStorage.getItem('newsroomConfig')||'{}');
+const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbypm1ENd3R3pD_iI5Jkqs57II5ysWbhQXfQSLHXFEikeap10ANUtuovWPZuHyj9lIFvew/exec";
+
+const DEFAULT_API_TOKEN = "NEWSROOM2026_SECURE_TOKEN_789";
+
+let cfg = JSON.parse(
+  localStorage.getItem('newsroomConfig') || '{}'
+);
+
+if (!cfg.url) cfg.url = DEFAULT_API_URL;
+if (!cfg.token) cfg.token = DEFAULT_API_TOKEN;
 if (!cfg.url || cfg.url === "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE") {
   cfg.url = DEFAULT_API_URL;
 }
